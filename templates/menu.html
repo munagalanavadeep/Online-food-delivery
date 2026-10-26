@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Menu | Foodie
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="menu-banner">
+    <div class="overlay"></div>
+
+    <div class="banner-content text-center">
+        <h1 class="display-4 fw-bold">🍔 Our Delicious Menu</h1>
+        <p class="lead">Freshly Cooked • Hot Delivered • Best Quality</p>
+    </div>
+</section>
+
+<!-- Food Cards -->
+<div class="container py-5">
+
+    <div class="row g-4">
+
+        {% for food in foods %}
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card food-card shadow h-100 border-0">
+
+                <div class="position-relative">
+                    <img src="{{ food.image.url }}" class="card-img-top food-img">
+                </div>
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="fw-bold">{{ food.name }}</h5>
+
+                    <p class="text-muted">Fresh & Delicious Food</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="text-primary mb-0">₹ {{ food.price }}</h5>
+                    </div>
+
+                    <div class="mt-auto d-grid gap-2">
+                        <a href="{% url 'add_to_cart' food.id %}" class="btn btn-success">🛒 Add To Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-warning text-center">
+                <h4>No Food Items Available</h4>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/c1m.css' %}">
+
+{% endblock %}

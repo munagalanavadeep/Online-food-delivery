@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Restaurants | Foodie
+{% endblock %}
+
+{% block content %}
+
+<!--HERO SECTION-->
+
+<section class="restaurant-banner">
+    <div class="overlay"></div>
+    <div class="banner-content text-center">
+        <h1 class="display-4 fw-bold">🍽 Discover Amazing Restaurants</h1>
+        <p class="lead">Order from your favourite restaurants near you</p>
+    </div>
+</section>
+
+<!--SEARCH-->
+<div class="container mt-5">
+    <form method="GET">
+        <div class="input-group shadow-lg">
+            <input type="text" name="search" class="form-control form-control-lg" placeholder="🔍 Search Restaurants..." value="{{ request.GET.search }}">
+            <button class="btn btn-danger px-4">Search</button>
+        </div>
+    </form>
+</div>
+
+<!-- ================= RESTAURANTS ================= -->
+<div class="container py-5">
+    <div class="row g-4">
+        {% for restaurant in restaurants %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card restaurant-card border-0 shadow h-100">
+                <div class="position-relative">
+                <img src="{{ restaurant.image.url }}" class="card-img-top restaurant-image">
+                <!-- Discount -->
+                <span class="badge bg-danger position-absolute top-0 start-0 m-3">🔥 {{ restaurant.discount }}</span>
+                <!-- Rating -->
+                <span class="badge bg-success position-absolute top-0 end-0 m-3">⭐ 4.8</span>
+            </div>
+
+            <div class="card-body">
+
+                <h4 class="fw-bold">{{ restaurant.name }}</h4>
+                <p class="text-muted">📍 {{ restaurant.address }}</p>
+
+            <div class="d-flex justify-content-between mb-3">
+                <span class="text-success">🚚 25-30 mins</span>
+                <span class="text-warning">Free Delivery</span>
+            </div>
+
+            <div class="d-grid">
+                <a href="{% url 'menu' restaurant.id %}" class="btn btn-warning btn-lg">🍴 View Menu</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% empty %}
+
+<div class="col-12">
+
+    <div class="alert alert-warning text-center">
+        <h3>No Restaurants Found</h3>
+        <p>Try another search.</p>
+    </div>
+    </div>
+        {% endfor %}
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/c2_rest.css' %}">
+
+{% endblock %}

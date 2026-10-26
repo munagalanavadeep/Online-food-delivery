@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h2 class="mb-0">🚚 Order Tracking</h2>
+                </div>
+
+                <div class="card-body text-center">
+                    <h5 class="text-muted mb-3">Current Status</h5>
+                    {% if order.status == 'Pending' %}
+                        <h3 class="text-warning">📝 Pending</h3>
+                    {% elif order.status == 'Preparing' %}
+                        <h3 class="text-info">👨‍🍳 Preparing</h3>
+                    {% elif order.status == 'Out for Delivery' %}
+                        <h3 class="text-primary">🛵 Out for Delivery</h3>
+                    {% else %}
+                        <h3 class="text-success">✅ Delivered</h3>
+                    {% endif %}
+
+                    <div class="progress mt-4" style="height:30px;">
+
+                        {% if order.status == 'Pending' %}
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width:25%">
+                                25%
+                            </div>
+
+                        {% elif order.status == 'Preparing' %}
+
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" style="width:50%">
+                                50%
+                            </div>
+
+                        {% elif order.status == 'Out for Delivery' %}
+
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width:75%">
+                                75%
+                            </div>
+
+                        {% else %}
+                            <div class="progress-bar bg-success" style="width:100%">100%</div>
+                        {% endif %}
+
+                    </div>
+                    <div class="d-flex justify-content-between mt-4 fw-bold">
+                        <span>📝 Pending</span>
+                        <span>👨‍🍳 Preparing</span>
+                        <span>🛵 Delivery</span>
+                        <span>✅ Delivered</span>
+                    </div>
+                    <a href="{% url 'home' %}" class="btn btn-success mt-5 px-4">Back to Home</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

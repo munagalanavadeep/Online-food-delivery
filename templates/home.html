@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Foodie | Home{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="display-2 fw-bold">Fresh Food, Fast Delivery</h1>
+        <p class="lead my-4">Order from your favourite restaurants anytime, anywhere.</p>
+        <a href="{% url 'restaurants' %}" class="btn btn-danger btn-lg px-5 me-3">Order Now</a>
+        <a href="{% url 'cart' %}" class="btn btn-outline-light btn-lg px-5">View Cart</a>
+    </div>
+</section>
+
+<!--CATEGORIES-->
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-5">Browse Categories</h2>
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <img src="{% static 'images/tea.jpg' %}">
+                <h4>☕ Tea, Coffee</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <img src="{% static 'images/tiffin.jpg' %}">
+                <h4>🍲 Tiffins</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <img src="{% static 'images/bir.jpg' %}">
+                <h4>🍛 Biryani</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <img src="{% static 'images/ice.jpg' %}">
+                <h4>🍧 Ice</h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!--POPULAR ITEMS-->
+<div class="container pb-5">
+    <h2 class="text-center fw-bold mb-5">Popular Categories</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <img src="{% static 'images/tiff.jpg' %}" class="card-img-top">
+                <div class="card-body">
+                    <h4>🍘 Tiffins</h4>
+                    <p>Quality and Tastey</p>
+                    <h5 class="text-danger">₹85</h5>
+                    <a href="{% url 'restaurants' %}" class="btn btn-danger w-100">Order</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <img src="{% static 'images/chicken bir.jpg' %}" class="card-img-top">
+                <div class="card-body">
+                    <h4>🍗 Chicken Biryani</h4>
+                    <p>chicken with cheese.</p>
+                    <h5 class="text-danger">₹200</h5>
+                    <a href="{% url 'restaurants' %}" class="btn btn-danger w-100"> Order</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <img src="{% static 'images/Mutton biryani.jpg' %}" class="card-img-top">
+                <div class="card-body">
+                    <h4>🐐🥩 Mutton Biryani</h4>
+                    <p>Authentic Hyderabadi taste.</p>
+                    <h5 class="text-danger">₹249</h5>
+                    <a href="{% url 'restaurants' %}" class="btn btn-danger w-100">Order</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-5">Why Foodie?</h2>
+        <div class="row text-center">
+
+            <div class="col-md-4">
+                <h1>⚡</h1>
+                <h4>Lightning Fast</h4>
+                <p>Delivery within 30 minutes.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h1>🥗</h1>
+                <h4>Fresh Ingredients</h4>
+                <p>Healthy and quality food.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h1>💳</h1>
+                <h4>Easy Payments</h4>
+                <p>UPI, Cards & Cash on Delivery.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-5">Happy Customers:</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow p-4">⭐⭐⭐⭐⭐
+                <p class="mt-3">Amazing food and super fast delivery.</p>
+                <b>- Rahul</b>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow p-4">⭐⭐⭐⭐
+                <p class="mt-3">Best food ordering website.</p>
+                <b>- Priya</b>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow p-4">⭐⭐⭐⭐⭐
+                <p class="mt-3">Amazing food and super fast delivery.</p>
+                <b>- Ravindra Reddy</b>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow p-4">⭐⭐⭐⭐⭐
+                <p class="mt-3">Best food ordering website.</p>
+                <b>- Naveen kumar</b>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="bg-success text-white text-center py-5 rounded-5">
+    <h2>Hungry?</h2>
+    <p>Order your favourite meal now.</p>
+    <a href="{% url 'restaurants' %}" class="btn btn-light btn-lg">Start Ordering</a>
+</section>
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+{% endblock %}

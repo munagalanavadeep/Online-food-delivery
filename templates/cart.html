@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Page Title -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">🛒 My Cart</h2>
+        <p class="text-muted">Review your selected food items</p>
+    </div>
+
+    {% if cart_items %}
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Shopping Cart</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-success">
+                    <tr>
+                        <th>🍔 Food</th>
+                        <th>💰 Price</th>
+                        <th>📦 Quantity</th>
+                        <th>💵 Total</th>
+                        <th>🗑 Remove</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in cart_items %}
+                    <tr>
+                        <td class="fw-bold">{{ item.food.name }}</td>
+                        <td> ₹{{ item.food.price }}</td>
+                        <td><span class="badge bg-primary fs-6">{{ item.quantity }}</span></td>
+                        <td class="fw-bold text-success">₹{{ item.food.price|floatformat:2|add:"0" }}</td>
+                        <td><a href="{% url 'remove_cart' item.id %}" class="btn btn-danger">Remove</a></td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="card-footer bg-light">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h4 class="text-success">Total Amount :<strong>₹{{ total }}</strong></h4>
+                </div>
+
+                <div class="col-md-6 text-end">
+                    {% if cart_items %}
+                    <a href="{% url 'menu' cart_items.0.food.restaurant.id %}" class="btn btn-outline-primary btn-lg me-2">➕ Add More</a>
+                    {% endif %}
+                    <a href="{% url 'place_order' %}" class="btn btn-success btn-lg">✅ Place Order</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="card shadow-lg border-0 text-center p-5">
+        <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" width="180" class="mx-auto mb-3">
+        <h3>Your Cart is Empty 😔</h3>
+        <p class="text-muted">Looks like you haven't added any food yet.</p>
+        <a href="{% url 'restaurants' %}" class="btn btn-success btn-lg">🍕 Order Now</a>
+    </div>
+
+    {% endif %}
+    <link rel="stylesheet" href="{% static 'css/cc.css' %}">
+</div>
+
+{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

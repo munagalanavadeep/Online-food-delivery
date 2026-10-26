@@ -1,0 +1,20 @@
+.food-card{
+    transition:0.3s;
+}
+
+.food-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.food-img{
+    height:220px;
+    object-fit:cover;
+}
+.btn{
+    border-radius:30px;
+}
+body{
+    background: linear-gradient(135deg, #fff8f0, #ffe6e6);
+    min-height: 100vh;
+}
