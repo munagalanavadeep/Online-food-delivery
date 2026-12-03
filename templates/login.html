@@ -7,7 +7,7 @@ body{
     min-height: 100vh;
 }
 .card{
-    border-radius: 30px;
+    border-radius: 20px;
 }
 .btn{
     border-radius:30px;
@@ -27,13 +27,13 @@ body{
                 <div class="card-body">
                     <form method="POST">
                         {% csrf_token %}
-                        <div class="mb-3">
-                            <label>Username</label>
+                        <div class="mb-4">
+                            <label><b>Username:</b></label>
                             <input type="text" name="username" class="form-control" placeholder="Enter Username">
                         </div>
 
-                        <div class="mb-3">
-                            <label>Password</label>
+                        <div class="mb-4">
+                            <label><b>Password:</b></label>
                             <input type="password" name="password" class="form-control" placeholder="Enter Password">
                         </div>
 
@@ -45,9 +45,9 @@ body{
                             <br><br>
                             <button type="submit" class="btn btn-success w-100">Login</button>
                             <br><br>
-                            <p class="text-center">Don't have an account?
-                            <a href="{% url 'register' %}">Register</a></p>
-                            <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+                            <p class="text-center"><b>Don't have an account?</b>
+                            <a href="{% url 'register' %}"><b>Register</b></a></p>
+                            <a href="{% url 'forgot_password' %}"><b>Forgot Password?</b></a>
                     </form>
                 </div>
             </div>
