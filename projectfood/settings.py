@@ -19,13 +19,13 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
-    "online-food-delivery.onrender.com",
+    "online-food-delivery-9963.onrender.com",
     "localhost",
     "127.0.0.1",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://online-food-delivery.onrender.com",
+    "https://online-food-delivery-9963.onrender.com",
 ]
 
 # Application definition
