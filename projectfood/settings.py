@@ -26,13 +26,16 @@ STATICFILES_DIRS=[STATIC_DIR]
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-)+ww&_fm3u#x)80j0tp^o$2h&+i6*o8p+e6h$tffb4kn5t1u-n'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+import os
+SECRET_KEY = os.environ.get("SECRET_KEY")
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    "online-food-delivery.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 # Application definition
 
