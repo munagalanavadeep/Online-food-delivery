@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
@@ -5,17 +6,62 @@
 <div class="container mt-5">
     <div class="col-md-5 mx-auto">
         <div class="card shadow">
-            <div class="card-header bg-success text-white">
+            <div class="card-header bg-success text-white text-center">
                 <h3>Register</h3>
             </div>
+
             <div class="card-body">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-info">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
                 <form method="POST">
                     {% csrf_token %}
-                    <input type="text" name="username" class="form-control mb-3" placeholder="Username">
-                    <input type="email" name="email" class="form-control mb-3" placeholder="Email">
-                    <input type="password" name="password" class="form-control mb-3" placeholder="Password">
-                    <button class="btn btn-success w-100">Register</button>
+
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control mb-3"
+                        placeholder="Enter Username"
+                        required
+                    >
+
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control mb-3"
+                        placeholder="Enter Your Email"
+                        required
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control mb-3"
+                        placeholder="Enter Password"
+                        required
+                        minlength="8"
+                    >
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Register
+                    </button>
+
                 </form>
+
+                <p class="text-center mt-3">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
+                </p>
+
             </div>
         </div>
     </div>

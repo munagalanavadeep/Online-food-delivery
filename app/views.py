@@ -4,10 +4,13 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
 
 from app.models import Restaurant, FoodItem, Cart, Order
 
 
+# LOGIN
 def login_user(request):
     if request.method == "POST":
         username = request.POST.get('username')
@@ -32,6 +35,7 @@ def login_user(request):
     return render(request, 'login.html')
 
 
+# HOME
 @login_required(login_url='login')
 def home(request):
     restaurants = Restaurant.objects.all()
@@ -43,6 +47,7 @@ def home(request):
     )
 
 
+# RESTAURANTS
 @login_required(login_url='login')
 def restaurants(request):
     search = request.GET.get('search')
@@ -61,6 +66,8 @@ def restaurants(request):
     )
 
 
+# MENU
+@login_required(login_url='login')
 def menu(request, id):
     foods = FoodItem.objects.filter(restaurant_id=id)
 
@@ -71,23 +78,33 @@ def menu(request, id):
     )
 
 
+# ADD TO CART
 @login_required(login_url='login')
 def add_to_cart(request, id):
     food = get_object_or_404(FoodItem, id=id)
 
-    Cart.objects.create(
+    cart_item, created = Cart.objects.get_or_create(
+        user=request.user,
         food=food,
-        quantity=1
+        defaults={'quantity': 1}
     )
 
-    messages.success(request, "Food added to cart successfully.")
+    if not created:
+        cart_item.quantity += 1
+        cart_item.save()
+
+    messages.success(
+        request,
+        "Food added to cart successfully."
+    )
 
     return redirect('cart')
 
 
+# CART
 @login_required(login_url='login')
 def cart(request):
-    cart_items = Cart.objects.all()
+    cart_items = Cart.objects.filter(user=request.user)
 
     total = sum(
         item.food.price * item.quantity
@@ -104,51 +121,131 @@ def cart(request):
     )
 
 
+# REMOVE CART ITEM
 @login_required(login_url='login')
 def remove_cart(request, id):
-    item = get_object_or_404(Cart, id=id)
+    item = get_object_or_404(
+        Cart,
+        id=id,
+        user=request.user
+    )
 
     item.delete()
 
-    messages.success(request, "Item removed from cart.")
+    messages.success(
+        request,
+        "Item removed from cart."
+    )
 
     return redirect('cart')
 
 
+# PLACE ORDER
 @login_required(login_url='login')
 def place_order(request):
-    cart_items = Cart.objects.all()
+
+    # Get only the logged-in customer's cart
+    cart_items = Cart.objects.filter(user=request.user)
 
     if not cart_items.exists():
         messages.error(request, "Your cart is empty.")
         return redirect('cart')
 
+    # Get registered email from the User database
+    customer = User.objects.get(id=request.user.id)
+    print("========== CUSTOMER DEBUG ==========")
+    print("Logged-in username:", request.user.username)
+    print("Logged-in user ID:", request.user.id)
+    print("Logged-in email:", repr(request.user.email))
+    print("Database:", settings.DATABASES['default']['NAME'])
+    print("====================================")
+    customer_email = customer.email.strip()
+
+    print("CUSTOMER USERNAME:", customer.username)
+    print("CUSTOMER EMAIL:", repr(customer_email))
+    print("CUSTOMER ID:", customer.id)
+
+    if not customer_email:
+        messages.error(
+            request,
+            "Your account has no registered email. Please register with an email address or update your account."
+        )
+        return redirect('cart')
+
+    # Calculate total
     total = sum(
         item.food.price * item.quantity
         for item in cart_items
     )
 
+    # Create order linked to customer
     order = Order.objects.create(
+        user=customer,
         total_amount=total,
         status='Pending'
     )
 
+    # Send order confirmation email
+    try:
+        send_mail(
+            subject=f"Foodie - Order #{order.id} Confirmed",
+            message=f"""
+Hello {customer.username},
+
+Your food order has been placed successfully!
+
+Order ID: {order.id}
+Total Amount: Rs. {total}
+Order Status: Pending
+
+Thank you for choosing Foodie!
+
+Regards,
+Foodie Team
+""",
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[customer_email],
+            fail_silently=False
+        )
+
+        messages.success(
+            request,
+            "Order placed successfully! Confirmation email sent."
+        )
+
+    except Exception as e:
+        print("ORDER EMAIL ERROR:", repr(e))
+
+        messages.warning(
+            request,
+            "Order placed successfully, but confirmation email could not be sent."
+        )
+
+    # Clear customer's cart
     cart_items.delete()
 
     return redirect('tracker', id=order.id)
 
 
-@login_required(login_url='login')
+# ORDER TRACKER
+@login_required
 def tracker(request, id):
-    order = get_object_or_404(Order, id=id)
-
-    return render(
-        request,
-        'tracker.html',
-        {'order': order}
+    order = get_object_or_404(
+        Order.objects.select_related('user'),
+        id=id,
+        user=request.user
     )
 
+    order.refresh_from_db()
 
+    print("TRACKER ORDER ID:", order.id)
+    print("TRACKER STATUS:", repr(order.status))
+
+    response = render(request, 'tracker.html', {'order': order})
+    response['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+
+    return response
+# LOGOUT
 @login_required(login_url='login')
 def logout_user(request):
     logout(request)
@@ -156,14 +253,26 @@ def logout_user(request):
     return redirect('login')
 
 
+# REGISTER
 def register(request):
     if request.method == "POST":
-        username = request.POST.get('username')
-        email = request.POST.get('email')
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
         password = request.POST.get('password')
+
+        if not username or not email or not password:
+            messages.error(
+                request,
+                "Please fill in all fields."
+            )
+            return render(request, 'register.html')
 
         if User.objects.filter(username=username).exists():
             messages.error(request, "Username already exists.")
+            return render(request, 'register.html')
+
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "Email already registered.")
             return render(request, 'register.html')
 
         User.objects.create_user(
@@ -172,13 +281,17 @@ def register(request):
             password=password
         )
 
-        messages.success(request, "Registration successful. Please login.")
+        messages.success(
+            request,
+            "Registration successful. Please login."
+        )
 
         return redirect('login')
 
     return render(request, 'register.html')
 
 
+# FORGOT PASSWORD
 def forgot_password(request):
     if request.method == "POST":
         username = request.POST.get("username")

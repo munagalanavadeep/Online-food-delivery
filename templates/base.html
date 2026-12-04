@@ -70,7 +70,20 @@
 </nav>
 
 <!-- ================= CONTENT ================= -->
-<div class="container" style="margin-top:90px;">{% block content %}
+<div class="container" style="margin-top:90px;">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+    
+    
+    
+    
+    {% block content %}
     {% endblock %}
 </div>
 
